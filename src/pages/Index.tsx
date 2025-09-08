@@ -5,7 +5,8 @@ import MentorshipCard from '@/components/mentorship-card';
 import AddMentorshipForm from '@/components/add-mentorship-form';
 import DashboardStats from '@/components/dashboard-stats';
 import StudentProfileModal from '@/components/student-profile-modal';
-import { GraduationCap, Settings } from 'lucide-react';
+import { GraduationCap, Settings, Eye } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 
 interface Mentorship {
@@ -24,6 +25,7 @@ interface Mentorship {
 }
 
 const Index = () => {
+  const navigate = useNavigate();
   const [mentorships, setMentorships] = useState<Mentorship[]>([
     {
       id: '1',
@@ -156,10 +158,20 @@ const Index = () => {
                 <p className="text-muted-foreground text-sm">Gestão de Mentorias</p>
               </div>
             </div>
-            <Button variant="outline" size="sm">
-              <Settings className="h-4 w-4 mr-2" />
-              Configurações
-            </Button>
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => navigate('/student')}
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Visão do Aluno
+              </Button>
+              <Button variant="outline" size="sm">
+                <Settings className="h-4 w-4 mr-2" />
+                Configurações
+              </Button>
+            </div>
           </div>
         </div>
       </header>
