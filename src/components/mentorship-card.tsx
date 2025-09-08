@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import ProgressCircle from '@/components/ui/progress-circle';
-import { Calendar, Clock, User, CheckCircle } from 'lucide-react';
+import { Calendar, Clock, User, CheckCircle, Eye } from 'lucide-react';
 
 interface MentorshipCardProps {
   studentName: string;
@@ -12,6 +12,7 @@ interface MentorshipCardProps {
   completedSessions: number;
   nextSessionDate?: string;
   onRegisterSession: () => void;
+  onViewProfile: () => void;
 }
 
 const MentorshipCard: React.FC<MentorshipCardProps> = ({
@@ -19,7 +20,8 @@ const MentorshipCard: React.FC<MentorshipCardProps> = ({
   totalSessions,
   completedSessions,
   nextSessionDate,
-  onRegisterSession
+  onRegisterSession,
+  onViewProfile
 }) => {
   const remainingSessions = totalSessions - completedSessions;
   const progressPercentage = (completedSessions / totalSessions) * 100;
@@ -86,16 +88,28 @@ const MentorshipCard: React.FC<MentorshipCardProps> = ({
           </div>
         )}
 
-        {!isCompleted && (
+        <div className="flex gap-2">
           <Button 
-            onClick={onRegisterSession}
-            className="w-full bg-gradient-primary hover:shadow-elegant transition-all duration-300"
+            onClick={onViewProfile}
+            variant="outline"
+            className="flex-1"
             size="lg"
           >
-            <CheckCircle className="w-4 h-4 mr-2" />
-            Registrar Encontro
+            <Eye className="w-4 h-4 mr-2" />
+            Ver Perfil
           </Button>
-        )}
+          
+          {!isCompleted && (
+            <Button 
+              onClick={onRegisterSession}
+              className="flex-1 bg-gradient-primary hover:shadow-elegant transition-all duration-300"
+              size="lg"
+            >
+              <CheckCircle className="w-4 h-4 mr-2" />
+              Registrar
+            </Button>
+          )}
+        </div>
       </CardContent>
     </Card>
   );

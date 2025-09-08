@@ -4,15 +4,23 @@ import { Button } from '@/components/ui/button';
 import MentorshipCard from '@/components/mentorship-card';
 import AddMentorshipForm from '@/components/add-mentorship-form';
 import DashboardStats from '@/components/dashboard-stats';
+import StudentProfileModal from '@/components/student-profile-modal';
 import { GraduationCap, Settings } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface Mentorship {
   id: string;
   studentName: string;
+  email: string;
+  phone: string;
+  location: string;
+  packageName: string;
+  packagePrice: string;
   totalSessions: number;
   completedSessions: number;
+  startDate: string;
   nextSessionDate?: string;
+  notes?: string;
 }
 
 const Index = () => {
@@ -20,24 +28,48 @@ const Index = () => {
     {
       id: '1',
       studentName: 'Magno Silva',
+      email: 'magno.silva@email.com',
+      phone: '+55 (11) 99999-9999',
+      location: 'São Paulo, SP',
+      packageName: 'Mentoria Premium',
+      packagePrice: 'R$ 2.400,00',
       totalSessions: 24,
       completedSessions: 1,
-      nextSessionDate: '15 de Janeiro, 2024'
+      startDate: '10 de Janeiro, 2024',
+      nextSessionDate: '15 de Janeiro, 2024',
+      notes: 'Aluno dedicado e pontual. Está focado em desenvolvimento full-stack.'
     },
     {
       id: '2',
       studentName: 'Ana Costa',
+      email: 'ana.costa@email.com',
+      phone: '+55 (21) 88888-8888',
+      location: 'Rio de Janeiro, RJ',
+      packageName: 'Mentoria Intermediária',
+      packagePrice: 'R$ 1.600,00',
       totalSessions: 16,
       completedSessions: 8,
-      nextSessionDate: '18 de Janeiro, 2024'
+      startDate: '5 de Dezembro, 2023',
+      nextSessionDate: '18 de Janeiro, 2024',
+      notes: 'Excelente progresso em React e TypeScript. Muito engajada nas sessões.'
     },
     {
       id: '3',
       studentName: 'Carlos Santos',
+      email: 'carlos.santos@email.com',
+      phone: '+55 (31) 77777-7777',
+      location: 'Belo Horizonte, MG',
+      packageName: 'Mentoria Básica',
+      packagePrice: 'R$ 1.200,00',
       totalSessions: 12,
       completedSessions: 12,
+      startDate: '1 de Novembro, 2023',
+      notes: 'Mentoria concluída com sucesso! Conseguiu emprego como desenvolvedor jr.'
     }
   ]);
+
+  const [selectedStudent, setSelectedStudent] = useState<Mentorship | null>(null);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   const { toast } = useToast();
 
@@ -45,16 +77,35 @@ const Index = () => {
     const newMentorship: Mentorship = {
       id: Date.now().toString(),
       studentName,
+      email: '',
+      phone: '',
+      location: '',
+      packageName: 'Pacote Personalizado',
+      packagePrice: 'A definir',
       totalSessions,
       completedSessions: 0,
+      startDate: new Date().toLocaleDateString('pt-BR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }),
       nextSessionDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('pt-BR', {
         day: 'numeric',
         month: 'long',
         year: 'numeric'
-      })
+      }),
+      notes: 'Mentoria recém-criada. Adicione informações do aluno.'
     };
 
     setMentorships(prev => [...prev, newMentorship]);
+  };
+
+  const handleViewProfile = (mentorshipId: string) => {
+    const mentorship = mentorships.find(m => m.id === mentorshipId);
+    if (mentorship) {
+      setSelectedStudent(mentorship);
+      setIsProfileModalOpen(true);
+    }
   };
 
   const handleRegisterSession = (mentorshipId: string) => {
@@ -142,6 +193,7 @@ const Index = () => {
                 completedSessions={mentorship.completedSessions}
                 nextSessionDate={mentorship.nextSessionDate}
                 onRegisterSession={() => handleRegisterSession(mentorship.id)}
+                onViewProfile={() => handleViewProfile(mentorship.id)}
               />
             ))}
             
@@ -166,6 +218,31 @@ const Index = () => {
           </Card>
         )}
       </main>
+
+      {/* Student Profile Modal */}
+      {selectedStudent && (
+        <StudentProfileModal
+          isOpen={isProfileModalOpen}
+          onClose={() => {
+            setIsProfileModalOpen(false);
+            setSelectedStudent(null);
+          }}
+          student={{
+            id: selectedStudent.id,
+            name: selectedStudent.studentName,
+            email: selectedStudent.email,
+            phone: selectedStudent.phone,
+            location: selectedStudent.location,
+            packageName: selectedStudent.packageName,
+            packagePrice: selectedStudent.packagePrice,
+            totalSessions: selectedStudent.totalSessions,
+            completedSessions: selectedStudent.completedSessions,
+            startDate: selectedStudent.startDate,
+            nextSessionDate: selectedStudent.nextSessionDate,
+            notes: selectedStudent.notes
+          }}
+        />
+      )}
     </div>
   );
 };
